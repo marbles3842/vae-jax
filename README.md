@@ -11,18 +11,6 @@ This project is a clean, minimal implementation of a Bernoulli Variational Autoe
 *   `sample.py`: Contains VAE sample generation logic and grid image saving function (`save_samples`).
 *   `requirements.txt`: Specifies the core Python package requirements.
 
-## Dependencies
-
-The implementation relies on the following key dependencies:
-*   **JAX / Jaxlib**: Core high-performance numerical computing library.
-*   **Flax (NNX)**: Neural network library for JAX (utilizing NNX's module system).
-*   **Distrax**: Probability distributions library for JAX.
-*   **Optax**: Gradient processing and optimization library.
-*   **Grain**: Library for fast data loading and preprocessing.
-*   **Hugging Face Datasets**: Used for fetching the raw MNIST dataset.
-*   **Matplotlib & NumPy**: For data manipulation and saving generated samples.
-*   **tqdm**: For displaying the interactive progress bar.
-
 ## How to Run
 
 ### 1. Install dependencies
