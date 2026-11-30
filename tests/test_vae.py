@@ -69,7 +69,11 @@ def test_vae_sample(vae_model, vae_config):
     n_samples = 10
     key = jr.PRNGKey(2)
 
-    samples = vae_model.sample(key, n_samples=n_samples)
-    assert samples.shape == (n_samples, *img_shape)
+    probs = vae_model.sample(key, n_samples=n_samples)
+    assert probs.shape == (n_samples, *img_shape)
+    assert jnp.all((probs >= 0.0) & (probs <= 1.0))
+    assert not jnp.all((probs == 0.0) | (probs == 1.0))
 
-    assert jnp.all((samples == 0.0) | (samples == 1.0))
+    binary_samples = vae_model.sample(key, n_samples=n_samples, return_probs=False)
+    assert binary_samples.shape == (n_samples, *img_shape)
+    assert jnp.all((binary_samples == 0.0) | (binary_samples == 1.0))

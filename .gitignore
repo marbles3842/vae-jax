@@ -14,4 +14,4 @@ pyrefly.toml
 .agents/
 
 /models/
-/samples/
+!/samples/*.png
