@@ -20,7 +20,7 @@ def save_samples(samples: jax.Array, n_samples: int, filename: str = "samples.pn
         x = c * (w + padding) + padding
         grid = grid.at[y : y + h, x : x + w].set(samples[i])
 
-    plt.imsave(filename, grid, cmap="gray")
+    plt.imsave(filename, grid, cmap="gray", vmin=0.0, vmax=1.0)
 
 
 def sample(model: VAE, n_samples: int, key: jax.Array, filename: str):

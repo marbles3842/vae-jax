@@ -19,10 +19,13 @@ class VAE(nnx.Module):
         KL = q.log_prob(z) - self.prior().log_prob(z)
         return (RE - KL).mean()
 
-    def sample(self, rng: jax.Array, n_samples: int = 1) -> jax.Array:
+    def sample(self, rng: jax.Array, n_samples: int = 1, return_probs: bool = True) -> jax.Array:
         rng_z, rng_x = random.split(rng)
         z = self.prior().sample(seed=rng_z, sample_shape=(n_samples,))
-        return self.decoder(z).sample(seed=rng_x)
+        decoder_dist = self.decoder(z)
+        if return_probs:
+            return decoder_dist.mean()
+        return decoder_dist.sample(seed=rng_x)
 
     def __call__(self, x: jax.Array, rng: jax.Array) -> jax.Array:
         return -self.elbo(x, rng)

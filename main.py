@@ -47,10 +47,10 @@ def main():
                         help="File name to save model to or load model from (default: model.msgpack)")
     parser.add_argument('--samples', type=str, default='samples.png',
                         help="File name to save samples in (default: samples.png)")
-    parser.add_argument('--batch-size', type=int, default=32, metavar='N',
-                        help="Batch size for training (default: 32)")
-    parser.add_argument('--epochs', type=int, default=2, metavar='N',
-                        help="Number of epochs to train (default: 2)")
+    parser.add_argument('--batch-size', type=int, default=128, metavar='N',
+                        help="Batch size for training (default: 128)")
+    parser.add_argument('--epochs', type=int, default=20, metavar='N',
+                        help="Number of epochs to train (default: 20)")
     parser.add_argument('--latent-dim', type=int, default=10, metavar='N',
                         help="Dimension of latent variable (default: 10)")
     parser.add_argument('--hidden-dim', type=int, default=512, metavar='N',

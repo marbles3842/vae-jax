@@ -33,16 +33,16 @@ pip install -r requirements.txt
 ### 2. Train the model
 To train the VAE on MNIST:
 ```bash
-python main.py train --epochs 2 --batch-size 128 --model model.msgpack
+python main.py train --epochs 20 --batch-size 128 --model model.msgpack
 ```
-This trains the model for 2 epochs and saves the model parameters to `models/model.msgpack`.
+This trains the model for 20 epochs and saves the model parameters to `models/model.msgpack`.
 
 ### 3. Generate samples
 To load the trained model parameters and generate digit samples:
 ```bash
 python main.py sample --model model.msgpack --samples samples.png --n-samples 64
 ```
-This loads parameters from `models/model.msgpack` and generates `samples/samples.png` containing the generated digits.
+This loads parameters from `models/model.msgpack` and generates `samples/samples.png` using the decoder's expected pixel probabilities in `[0, 1]`.
 
 ## Supported Priors
 
