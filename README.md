@@ -51,6 +51,14 @@ This repository supports three different latent prior distributions:
 2. **Mixture of Gaussians (MoG) (`MixtureOfGaussians`)**: A multimodal prior represented as a mixture of multiple diagonal-covariance Gaussian distributions, where the mixture weights, means, and standard deviations are learnable parameters.
 3. **VampPrior (`VampPrior`)**: A Variational Mixture of Posteriors prior, which utilizes learnable pseudo-inputs passed through the variational encoder to construct the mixture components. This aligns the prior distribution closely with the variational posterior.
 
+## Samples
+
+Generated MNIST digit samples (64 samples per prior, trained with `--epochs 20 --batch-size 128`):
+
+| Gaussian (`gauss`) | Mixture of Gaussians (`mog`) | VampPrior (`vamp`) |
+| :---: | :---: | :---: |
+| ![Gaussian Prior Samples](samples/samples_gauss.png) | ![Mixture of Gaussians Prior Samples](samples/samples_mog.png) | ![VampPrior Samples](samples/samples_vamp.png) |
+
 ## References and Inspiration
 
 If you use or build upon this codebase, please cite:
